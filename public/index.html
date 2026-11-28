@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BolKhata: say it, it's written</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>BolKhata</h1>
+    <label class="lang">
+      <span class="sr">Language</span>
+      <select id="lang">
+        <option value="en-IN">English</option>
+        <option value="te-IN">తెలుగు</option>
+        <option value="hi-IN">हिन्दी</option>
+      </select>
+    </label>
+  </header>
+
+  <main>
+    <section class="speak" aria-live="polite">
+      <button id="mic" class="mic" aria-label="Tap and speak">
+        <svg viewBox="0 0 24 24" width="64" height="64" aria-hidden="true">
+          <path fill="currentColor" d="M12 15a4 4 0 0 0 4-4V6a4 4 0 0 0-8 0v5a4 4 0 0 0 4 4zm6-4a6 6 0 0 1-12 0H4a8 8 0 0 0 7 7.94V22h2v-3.06A8 8 0 0 0 20 11h-2z"/>
+        </svg>
+      </button>
+      <p id="status" class="status">Tap the mic and say, "Ramesh ki 250 udhaar"</p>
+      <p id="heard" class="heard"></p>
+      <div id="reply" class="reply" hidden></div>
+      <div id="choices" class="choices" hidden></div>
+      <div id="confirm" class="choices" hidden>
+        <button id="yes" class="btn green">Yes, save</button>
+        <button id="no" class="btn">No</button>
+      </div>
+    </section>
+
+    <section class="manual" id="manual" hidden>
+      <h2>Enter it by tapping</h2>
+      <p id="manualHelp">The app could not hear clearly. Fill this in instead.</p>
+      <form id="manualForm">
+        <input id="mName" placeholder="Customer name" autocomplete="off" required>
+        <input id="mAmount" type="number" min="1" inputmode="numeric" placeholder="Amount in rupees" required>
+        <div class="seg">
+          <label><input type="radio" name="mType" value="udhaar" checked> Udhaar given</label>
+          <label><input type="radio" name="mType" value="payment"> Payment received</label>
+        </div>
+        <button class="btn green" type="submit">Save entry</button>
+      </form>
+    </section>
+
+    <section class="typed">
+      <form id="typeForm">
+        <input id="typeText" placeholder="Or type what you would say" autocomplete="off">
+        <button class="btn" type="submit">Send</button>
+      </form>
+    </section>
+
+    <section class="ledger">
+      <div class="ledger-head">
+        <h2>Khata</h2>
+        <button id="resetBtn" class="link">Clear demo data</button>
+      </div>
+      <ul id="list"></ul>
+      <p id="empty" class="empty">No entries yet. Say the first one above.</p>
+    </section>
+  </main>
+
+  <script src="parser.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

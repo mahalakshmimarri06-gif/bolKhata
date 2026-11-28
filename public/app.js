@@ -181,6 +181,13 @@
       const a = Parser.answer(text);
       if (a === 'yes') return commit();
       if (a === 'no') return cancel();
+      // The user said the whole sentence again to correct it: replace the entry and confirm again.
+      const again = Parser.parse(text);
+      if (again.intent === 'entry' && again.amount && again.name) {
+        state.fails = 0;
+        state.pending = { intent: again.intent, type: again.type, amount: again.amount, name: again.name, unclear: again.unclear, options: again.options };
+        return proceed();
+      }
       return misunderstood();
     }
     if (mode === 'amount') {

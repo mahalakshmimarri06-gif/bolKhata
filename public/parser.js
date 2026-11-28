@@ -29,7 +29,7 @@
     'बाकी बकाया कितना कितने कितनी बैलेंस ఎంత బాకీ మిగిలింది ఎంతుంది');
 
   const FILLER = set('ki ko ka ke ku to for of in the a an and from rs rupees rupee rupaye rupaya ' +
-    'rupayalu ruppai rupai rupayi udhaar udhar udhari credit add write chey cheyi cheyyi likho ' +
+    'rupayalu ruppai rupai rupayi udhaar udhar udar udaar uddar udhari credit add write chey cheyi cheyyi likho ' +
     'likh enter note put today please kitna hai undi ledi raayi rayi ' +
     'को का के की रुपये रुपया रूपये उधार लिखो लिख जोड़ो है ' +
     'కి కు రూపాయలు రూపాయి రూపాయల అప్పు రాయి రాయండి రాసుకో ఉంది');
@@ -37,7 +37,7 @@
   const HONORIFIC = set('anna annaya annayya akka bhai bhaiya ji garu sir madam uncle aunty amma nanna ' +
     'అన్న అక్క గారు అమ్మ भाई भैया जी');
 
-  const UDHAAR_WORDS = set('udhaar udhar udhari credit उधार అప్పు');
+  const UDHAAR_WORDS = set('udhaar udhar udar udaar uddar udhari credit उधार అప్పు');
 
   const YES = set('yes yeah yep ok okay correct right save confirm haan han ha sahi theek thik ' +
     'avunu avnu sare ahaa हाँ हां सही ठीक अवును అవును సరే సరైనదే ఓకే');
